@@ -359,4 +359,42 @@ class StashTest {
             }
         }
     }
+
+    /** schema.sql is for people to read; it must describe the tables that Database makes. */
+    @Test
+    void schemaFileIsTheSchemaOfTheDatabase(@TempDir Path dir) throws Exception {
+        String fromCode = dir.resolve("code.db").toString();
+        String fromFile = dir.resolve("file.db").toString();
+        new Database(fromCode).close();
+        StringBuilder sql = new StringBuilder();
+        for (String line : java.nio.file.Files.readAllLines(Path.of("schema.sql"))) {
+            if (!line.startsWith("--")) {
+                sql.append(line).append('\n');
+            }
+        }
+        try (java.sql.Connection c = java.sql.DriverManager.getConnection("jdbc:sqlite:" + fromFile);
+             java.sql.Statement s = c.createStatement()) {
+            for (String statement : sql.toString().split(";")) {
+                if (!statement.isBlank()) {
+                    s.execute(statement);
+                }
+            }
+        }
+        assertEquals(schemaOf(fromCode), schemaOf(fromFile));
+        assertTrue(schemaOf(fromCode).containsKey("items_fts"));
+    }
+
+    /** The statement behind every table and index of a file, without the differences in spaces and line ends. */
+    private static Map<String, String> schemaOf(String path) throws Exception {
+        Map<String, String> schema = new java.util.TreeMap<>();
+        try (java.sql.Connection c = java.sql.DriverManager.getConnection("jdbc:sqlite:" + path);
+             java.sql.Statement s = c.createStatement();
+             java.sql.ResultSet r = s.executeQuery("SELECT name, sql FROM sqlite_master WHERE sql IS NOT NULL")) {
+            while (r.next()) {
+                schema.put(r.getString(1), r.getString(2).replaceAll("\\s+", " ")
+                        .replace("( ", "(").replace(" )", ")").replace(" (", "("));
+            }
+        }
+        return schema;
+    }
 }

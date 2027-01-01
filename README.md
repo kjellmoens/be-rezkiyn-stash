@@ -160,6 +160,10 @@ A database file from before Stash had users goes to the first user, and Stash ke
 
 A password is kept as a salted hash.
 
+The tables of the database are described in [`schema.sql`](schema.sql).
+
+Stash makes them itself at the first start; the file is for reading.
+
 The API key of a user's own model is kept as it is in the database file, because Stash needs it to ask the model; the page never shows it again.
 
 ## Run it

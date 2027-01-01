@@ -1,6 +1,6 @@
 ---
-title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.2.1"
-product_version: "1.1.2.1"
+title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.2.2"
+product_version: "1.1.2.2"
 template: prd
 label: "Initiative PRD"
 version: 1.0.0
@@ -29,6 +29,7 @@ The longer description of the product is `README.md`, and `android/README.md` fo
 - [Version 1.1.1.3](#version-1113)
 - [Version 1.1.2](#version-112)
 - [Version 1.1.2.1](#version-1121)
+- [Version 1.1.2.2](#version-1122)
 - [Problem and users](#problem-and-users)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Invariants](#invariants)
@@ -261,6 +262,28 @@ The text is in `LICENSE`, and the README and `pom.xml` name it.
 Anyone may use, change and share Stash, also in a business.
 
 Who offers a changed Stash to other people, also over a network, must give them the source under the same licence.
+
+## Version 1.1.2.2
+
+Version 1.1.2.2 builds on version 1.1.2.1.
+
+It changes no behaviour, so the number goes up by the smallest step, 0.0.0.1.
+
+The source is the git tag `v1.1.2.2`.
+
+### What changed
+
+**The database schema is in a file of its own, `schema.sql`.**
+
+Before, the schema was only in the Java code, in `Database.java`.
+
+The file lists the tables, the search index and the two indexes, and it explains the columns.
+
+The file is for reading: Stash still makes the tables itself at the first start.
+
+A test fails when the file and the code differ, so the file stays true.
+
+The README points to the file.
 
 ## Problem and users
 

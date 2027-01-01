@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- a bookmark with two lines of text: the icon of the web app -->
+    <path android:fillColor="#F6F3EC" android:pathData="M38,30h32v48l-16,-12l-16,12z" />
+    <path android:strokeColor="#1F6F5C" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M46,40h16M46,48h16" />
+</vector>

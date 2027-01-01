@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stash options</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a24; background: #f6f3ec; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem .7rem; border: 1px solid #e2ddd0; border-radius: 8px; margin-top: .3rem; }
+    button { font: inherit; margin-top: 1.2rem; padding: .5rem 1rem; border: 0; border-radius: 8px; background: #1f6f5c; color: #fff; cursor: pointer; }
+    p { color: #66736b; font-size: .9rem; margin: .3rem 0 0; }
+    #result { color: #1f2a24; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Stash</h1>
+  <form id="form">
+    <label for="server">Address of your Stash</label>
+    <input id="server" type="url" placeholder="https://stash.example.org" required>
+    <label for="token">API token</label>
+    <input id="token" type="password" autocomplete="off">
+    <p>You find your token in Stash under Tools, Account. Leave it empty when your Stash has no password.</p>
+    <button type="submit">Save and test</button>
+  </form>
+  <p id="result"></p>
+  <script src="options.js"></script>
+</body>
+</html>

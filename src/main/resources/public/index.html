@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stash</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" hidden>
+    <aside class="side">
+      <a class="brand" href="#/list"><img src="icon.svg" alt="" width="26" height="26"> Stash</a>
+      <nav id="nav">
+        <a href="#/list" data-view="unread">To read <span id="count-unread"></span></a>
+        <a href="#/favorites" data-view="favorites">Favourites <span id="count-favorites"></span></a>
+        <a href="#/archive" data-view="archive">Archive <span id="count-archive"></span></a>
+        <a href="#/all" data-view="all">Everything</a>
+        <a href="#/dead" data-view="dead">Dead links <span id="count-dead"></span></a>
+      </nav>
+      <h2>Tags</h2>
+      <div id="tags" class="taglist"></div>
+      <button id="tools-open" class="quiet">Tools</button>
+    </aside>
+
+    <main>
+      <form id="add" class="bar">
+        <input id="add-url" type="text" placeholder="Paste a link to save it" autocomplete="off" required>
+        <button type="submit">Save</button>
+        <input id="search" type="search" placeholder="Search">
+      </form>
+      <p id="notice" class="notice" hidden></p>
+      <h1 id="heading"></h1>
+      <div id="items" class="grid"></div>
+      <p id="empty" class="empty" hidden></p>
+      <button id="more" class="quiet" hidden>Show more</button>
+    </main>
+  </div>
+
+  <article id="reader" hidden>
+    <header class="readerbar">
+      <button id="r-back">← Back</button>
+      <span class="spacer"></span>
+      <button id="r-smaller" title="Smaller text">A−</button>
+      <button id="r-bigger" title="Bigger text">A+</button>
+      <button id="r-theme" title="Change colours">Colours</button>
+      <button id="r-fav"></button>
+      <button id="r-archive"></button>
+      <a id="r-original" target="_blank" rel="noopener noreferrer">Original ↗</a>
+    </header>
+    <div class="page">
+      <h1 id="r-title"></h1>
+      <p id="r-meta" class="meta"></p>
+      <div id="r-tags" class="chips"></div>
+      <div id="r-body"></div>
+    </div>
+  </article>
+
+  <dialog id="login">
+    <form id="login-form">
+      <h2 id="login-title">Stash</h2>
+      <input id="login-user" type="text" placeholder="Name" autocomplete="username" autocapitalize="none">
+      <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <p id="login-error" class="error" hidden></p>
+      <button type="submit" id="login-submit">Log in</button>
+      <p id="signup-line" class="meta" hidden><a href="#" id="signup-toggle">Make an account</a></p>
+    </form>
+  </dialog>
+
+  <dialog id="tools">
+    <h2>Tools</h2>
+    <h3>Save button for your browser</h3>
+    <p>Drag this button to the bookmarks bar. Click it on any page to save that page.</p>
+    <p><a id="bookmarklet" class="pill" href="#">+ Stash</a></p>
+    <h3>Import</h3>
+    <p>Choose an export file with saved links: a CSV file (columns title, url, time_added, tags, status) or an HTML bookmark file.</p>
+    <p><input id="import-file" type="file" accept=".csv,.html,.htm,.txt" multiple></p>
+    <p id="import-result"></p>
+    <h3>Export</h3>
+    <p><a href="api/export">Download all links as JSON</a></p>
+
+    <h3>Tags by themselves</h3>
+    <p>Stash can give every link one tag from your own list. Write one tag per line. After a colon you can say what belongs to the tag.</p>
+    <p><textarea id="facets" rows="7" spellcheck="false" placeholder="cooking: recipes and food&#10;travel: trips and holidays&#10;work"></textarea></p>
+    <p class="row"><button id="facets-save">Save the list</button> <span id="facets-result" class="meta"></span></p>
+    <p id="model-note" class="meta"></p>
+    <details id="model-box">
+      <summary>Use a language model of your own</summary>
+      <p>Fill in your own API key. Stash then sends the text of your links to that service, and the service bills you.</p>
+      <p><select id="model-preset">
+        <option value="">Choose a service…</option>
+        <option value="openai|https://api.openai.com/v1">OpenAI</option>
+        <option value="anthropic|https://api.anthropic.com/v1">Anthropic (Claude)</option>
+        <option value="openai|https://openrouter.ai/api/v1">OpenRouter</option>
+        <option value="openai|https://api.mistral.ai/v1">Mistral</option>
+        <option value="openai|https://generativelanguage.googleapis.com/v1beta/openai">Google Gemini</option>
+        <option value="openai|">Another service with the OpenAI API</option>
+      </select></p>
+      <p><input id="model-url" type="url" placeholder="Address of the API, for example https://api.openai.com/v1"></p>
+      <p><input id="model-name" type="text" placeholder="Name of the model" autocomplete="off"></p>
+      <p><input id="model-key" type="password" placeholder="API key" autocomplete="off"></p>
+      <p class="row"><button id="model-save">Save</button> <button id="model-test" class="quiet">Test</button>
+        <button id="model-clear" class="quiet">Remove</button></p>
+      <p id="model-result" class="meta"></p>
+    </details>
+
+    <h3>Account</h3>
+    <p>You are <b id="account-name"></b>. <span id="version" class="meta"></span></p>
+    <p>The API token is for the browser addon, the Android app and scripts.</p>
+    <p class="row"><input id="account-token" type="text" readonly> <button id="token-copy" class="quiet">Copy</button>
+      <button id="token-new" class="quiet">New token</button></p>
+    <form id="password-form">
+      <p><input id="password-old" type="password" placeholder="Old password" autocomplete="current-password"></p>
+      <p><input id="password-new" type="password" placeholder="New password (8 characters or more)" autocomplete="new-password" required></p>
+      <p class="row"><button type="submit">Change the password</button> <span id="password-result" class="meta"></span></p>
+    </form>
+
+    <div id="users-box" hidden>
+      <h3>Users</h3>
+      <div id="users"></div>
+      <form id="user-form" class="row">
+        <input id="user-name" type="text" placeholder="Name" autocapitalize="none" required>
+        <input id="user-password" type="password" placeholder="Password" autocomplete="new-password" required>
+        <button type="submit">Add</button>
+      </form>
+      <p id="users-result" class="meta"></p>
+    </div>
+    <p class="row"><button id="logout" class="quiet">Log out</button><span class="spacer"></span><button id="tools-close">Close</button></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save to Stash</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="padding:1.5rem">
+  <h1 id="status">Saving…</h1>
+  <p id="detail" class="meta"></p>
+  <form id="login-form" hidden>
+    <input id="login-user" type="text" placeholder="Name" autocomplete="username" autocapitalize="none">
+    <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button type="submit">Log in and save</button>
+  </form>
+  <form id="tag-form" class="bar" hidden>
+    <input id="tag-input" type="text" placeholder="Tags, separated by commas">
+    <button type="submit">Add tags</button>
+  </form>
+  <script src="save.js"></script>
+</body>
+</html>

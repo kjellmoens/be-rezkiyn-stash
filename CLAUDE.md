@@ -24,4 +24,6 @@ The manifests and deploy scripts are in the `wildfire` repository, in `documents
 
 The address is `https://stash.wildfire.thebaseline.be`.
 
-The repository has no remote yet, so there is nothing to push to.
+The remote is `origin`, the public GitHub repository `kjellmoens/be-rezkiyn-stash`; push every version and its tag there.
+
+The repository is public: never commit a password, a token or a key.

@@ -1,6 +1,6 @@
 ---
-title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.1.1"
-product_version: "1.1.1.1"
+title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.1.2"
+product_version: "1.1.1.2"
 template: prd
 label: "Initiative PRD"
 version: 1.0.0
@@ -25,6 +25,7 @@ The longer description of the product is `README.md`, and `android/README.md` fo
 - [Version 1.1](#version-11)
 - [Version 1.1.1](#version-111)
 - [Version 1.1.1.1](#version-1111)
+- [Version 1.1.1.2](#version-1112)
 - [Problem and users](#problem-and-users)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Invariants](#invariants)
@@ -175,6 +176,22 @@ The app now stops the sync before the test, and keeps the session until the new 
 ### Limits
 
 The fix was not tried on a phone or in an emulator; the emulator on the build machine has no access to hardware acceleration.
+
+## Version 1.1.1.2
+
+Version 1.1.1.2 builds on version 1.1.1.1.
+
+It changes only the description, so the number goes up by the smallest step, 0.0.0.1.
+
+The source is the git tag `v1.1.1.2`.
+
+### What changed
+
+**The README starts with a section "Why Stash".**
+
+The repository is public on GitHub now, so the section tells a visitor what Stash gives them.
+
+The GitHub repository has a short description and topics.
 
 ## Problem and users
 

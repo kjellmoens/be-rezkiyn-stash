@@ -1,8 +1,52 @@
 # Stash
 
-Stash is a personal read-it-later app.
+Stash is a read-it-later app that you host yourself.
 
 You save a link, and Stash keeps a clean copy of the article text so you can read it later.
+
+It has a web page, a browser addon for Chrome, Edge and Firefox, and an Android app.
+
+## Why Stash
+
+- **Your links stay yours.**
+
+  Everything is on your own server, in one database file that you can copy and back up.
+
+  No company can close the service, as happened with Pocket.
+
+- **The article stays readable when the page is gone.**
+
+  Stash keeps the text at the moment you save the link, and moves dead links to a list of their own.
+
+- **You read without noise.**
+
+  The reader shows only the article: no adverts, no pop-ups, no tracking.
+
+- **You read anywhere, also without a connection.**
+
+  The Android app keeps your newest links and your favourites on the phone, and sends your changes later.
+
+- **Saving takes one click.**
+
+  Use the browser addon, a bookmark button, or the share menu of your phone.
+
+- **The tags make themselves.**
+
+  You write your own list of tags, and a language model picks one for every link.
+
+  The model can run on your own server, so nothing leaves your home, or at a service such as Anthropic or OpenAI with your own key.
+
+- **It is small and easy to run.**
+
+  One container, one file, no other services needed.
+
+- **It fits the whole family.**
+
+  Every user has a list, tags and a password of their own.
+
+- **You can move in and out.**
+
+  Stash imports a Pocket export or a bookmark file, exports everything as JSON, and answers tools that were made for the Pocket API.
 
 Every user has a list of their own, with their own tags, password and API token.
 

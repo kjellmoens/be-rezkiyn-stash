@@ -9,6 +9,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -178,13 +179,14 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         loading = true
         viewModelScope.launch {
             try {
+                // The sync stops first: a call of it during the test would be refused and would show the login screen.
+                syncJob?.cancelAndJoin()
                 prefs.server = server
-                prefs.session = null
                 prefs.session = enter(user, password, token)
                 prefs.user = user
                 prefs.password = password.ifEmpty { null }
+                needsLogin = false
                 if (prefs.server != oldServer || prefs.user != oldUser) {
-                    syncJob?.cancel()
                     disk { store.clear() }
                     prefs.lastSync = 0
                     lastSync = 0
@@ -340,10 +342,13 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                 lastSync = prefs.lastSync
                 offline = false
             } catch (e: ApiException) {
-                if (e.status == 401) {
+                // A refused session: log in again with the saved password; the next sync then goes on.
+                if (e.status == 401 && !loginAgain()) {
                     prefs.session = null
                     needsLogin = true
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
                 offline = true   // the rest follows at the next sync
             } finally {

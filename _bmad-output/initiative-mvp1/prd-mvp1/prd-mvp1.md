@@ -1,6 +1,6 @@
 ---
-title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.1"
-product_version: "1.1.1"
+title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.1.1"
+product_version: "1.1.1.1"
 template: prd
 label: "Initiative PRD"
 version: 1.0.0
@@ -24,6 +24,7 @@ The longer description of the product is `README.md`, and `android/README.md` fo
 - [What MVP1 is](#what-mvp1-is)
 - [Version 1.1](#version-11)
 - [Version 1.1.1](#version-111)
+- [Version 1.1.1.1](#version-1111)
 - [Problem and users](#problem-and-users)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Invariants](#invariants)
@@ -148,6 +149,32 @@ The calls are `GET`, `PUT` and `DELETE /api/models`.
 ### Limits
 
 The names of the models of OpenAI, Google, Mistral and OpenRouter in the first list were not checked against those services.
+
+## Version 1.1.1.1
+
+Version 1.1.1.1 builds on version 1.1.1.
+
+It is a fix, so the number goes up by 0.0.0.1.
+
+The source is the git tag `v1.1.1.1`.
+
+The Android app of this version is 2027.01.01.3 (build 4); the server did not change.
+
+### What changed
+
+**Saving the settings in the Android app no longer shows the login screen.**
+
+Kjell reported that *Save and test* led back to the login screen.
+
+The likely cause: the app set the session aside during the test, and a sync that ran at the same moment was refused by the server.
+
+The app now stops the sync before the test, and keeps the session until the new one is there.
+
+**A sync that the server refuses logs in again with the saved password.**
+
+### Limits
+
+The fix was not tried on a phone or in an emulator; the emulator on the build machine has no access to hardware acceleration.
 
 ## Problem and users
 

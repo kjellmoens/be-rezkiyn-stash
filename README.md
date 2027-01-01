@@ -1,10 +1,34 @@
 # Stash
 
-Stash is a read-it-later app that you host yourself.
+Stash is a read-it-later app that you host yourself, and a home for your Pocket list now that Pocket has closed.
 
 You save a link, and Stash keeps a clean copy of the article text so you can read it later.
 
 It has a web page, a browser addon for Chrome, Edge and Firefox, and an Android app.
+
+## Coming from Pocket
+
+Stash is made to take over from Pocket.
+
+- **Your Pocket list comes along.**
+
+  Stash imports the CSV export file of Pocket: the links, their titles, the dates, the tags, and whether a link was read.
+
+- **It looks familiar.**
+
+  You find the same lists: *To read*, *Archive* and *Favourites*, with tags and a search.
+
+- **Tools made for Pocket keep working.**
+
+  Stash answers the calls of the Pocket API (`/v3/add`, `/v3/get`, `/v3/send` and the login flow).
+
+  A tool works with Stash when you can change its address from `https://getpocket.com` to the address of your Stash.
+
+- **It does more than Pocket did.**
+
+  Stash keeps the article text for good, lists dead links apart, gives tags by itself, and runs on your own server.
+
+The details are under [The second API, for tools made for Pocket](#the-second-api-for-tools-made-for-pocket), with the few points where Stash answers differently.
 
 ## Why Stash
 
@@ -12,7 +36,7 @@ It has a web page, a browser addon for Chrome, Edge and Firefox, and an Android 
 
   Everything is on your own server, in one database file that you can copy and back up.
 
-  No company can close the service, as happened with Pocket.
+  No company can close the service.
 
 - **The article stays readable when the page is gone.**
 
@@ -46,7 +70,7 @@ It has a web page, a browser addon for Chrome, Edge and Firefox, and an Android 
 
 - **You can move in and out.**
 
-  Stash imports a Pocket export or a bookmark file, exports everything as JSON, and answers tools that were made for the Pocket API.
+  Stash imports a Pocket export or a bookmark file, and exports everything as JSON.
 
 Every user has a list of their own, with their own tags, password and API token.
 

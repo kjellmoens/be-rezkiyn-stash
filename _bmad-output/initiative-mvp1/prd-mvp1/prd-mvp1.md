@@ -1,6 +1,6 @@
 ---
-title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.1.2"
-product_version: "1.1.1.2"
+title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.1.3"
+product_version: "1.1.1.3"
 template: prd
 label: "Initiative PRD"
 version: 1.0.0
@@ -26,6 +26,7 @@ The longer description of the product is `README.md`, and `android/README.md` fo
 - [Version 1.1.1](#version-111)
 - [Version 1.1.1.1](#version-1111)
 - [Version 1.1.1.2](#version-1112)
+- [Version 1.1.1.3](#version-1113)
 - [Problem and users](#problem-and-users)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Invariants](#invariants)
@@ -192,6 +193,22 @@ The source is the git tag `v1.1.1.2`.
 The repository is public on GitHub now, so the section tells a visitor what Stash gives them.
 
 The GitHub repository has a short description and topics.
+
+## Version 1.1.1.3
+
+Version 1.1.1.3 builds on version 1.1.1.2.
+
+It changes only the description, so the number goes up by the smallest step, 0.0.0.1.
+
+The source is the git tag `v1.1.1.3`.
+
+### What changed
+
+**The README has a section "Coming from Pocket", before "Why Stash".**
+
+It tells that Stash imports the Pocket export, has the same lists, and answers tools that were made for the Pocket API.
+
+The short description on GitHub names Pocket too.
 
 ## Problem and users
 

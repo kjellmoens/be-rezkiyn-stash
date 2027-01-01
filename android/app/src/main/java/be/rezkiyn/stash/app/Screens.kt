@@ -341,8 +341,10 @@ private fun SettingsScreen(model: AppModel, snackbar: SnackbarHostState) {
             }
 
             SettingsTitle("Links on the phone")
-            Hint("The phone keeps the newest links of To read and your favourites, with their article text. Pictures need a connection.")
-            listOf(0 to "Keep nothing", 50 to "50 links", 200 to "200 links", 500 to "500 links", 2000 to "2000 links").forEach { (count, label) ->
+            Hint("The phone keeps the newest links of To read and your favourites, with their article text. Pictures need a connection. " +
+                "All articles downloads every link once; with many links the first time takes long and uses storage, and it goes on where it stopped.")
+            listOf(0 to "Keep nothing", 50 to "50 links", 200 to "200 links", 500 to "500 links", 2000 to "2000 links",
+                AppModel.ALL_LINKS to "All articles, also the archive").forEach { (count, label) ->
                 Row(Modifier.fillMaxWidth().clickable { model.changeOfflineCount(count) }.padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(selected = model.offlineCount == count, onClick = null)

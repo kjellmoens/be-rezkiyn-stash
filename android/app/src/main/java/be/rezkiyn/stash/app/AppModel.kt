@@ -314,7 +314,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                 if (offlineCount > 0) {
                     syncing = "Getting the list"
                     val wanted = LinkedHashMap<Long, Item>()
-                    for (v in listOf(ListView.UNREAD, ListView.FAVORITES)) {
+                    // "All links" also takes the archive; dead links have no article text and stay out.
+                    val views = if (offlineCount >= ALL_LINKS) listOf(ListView.UNREAD, ListView.FAVORITES, ListView.ARCHIVE)
+                        else listOf(ListView.UNREAD, ListView.FAVORITES)
+                    for (v in views) {
+                        syncing = "Getting the list: ${wanted.size} links"
                         var offset = 0
                         while (offset < offlineCount) {
                             val page = api.items(v, null, "", offset, minOf(200, offlineCount - offset))
@@ -379,7 +383,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun changeOfflineCount(count: Int) {
         prefs.offlineCount = count
         offlineCount = count
-        message = if (count == 0) "The phone keeps no links for offline reading" else "The phone keeps the $count newest links of To read, and your favourites"
+        message = when {
+            count == 0 -> "The phone keeps no links for offline reading"
+            count >= ALL_LINKS -> "The phone downloads all your articles. The first time takes a while."
+            else -> "The phone keeps the $count newest links of To read, and your favourites"
+        }
         sync()
     }
 
@@ -477,6 +485,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             message = "No connection: Stash gets this link at the next sync"
             refreshNumbers()
         })
+    }
+
+    companion object {
+        /** The choice "All links" of the settings: every link of To read, the favourites and the archive. */
+        const val ALL_LINKS = 1_000_000
     }
 
     fun changeFontSize(step: Int) {

@@ -94,7 +94,11 @@ When the server has no password, leave the password empty.
 
   The sync runs when you open the app or pull the list down; it does not run while the app is closed.
 
-  *Settings* sets how many links the phone keeps: none, 50, 200 (the default), 500 or 2000.
+  *Settings* sets how many links the phone keeps: none, 50, 200 (the default), 500, 2000, or all articles.
+
+  *All articles* downloads every link of *To read*, the favourites and the archive, with its article text.
+
+  The first time takes long with many links; the download goes on where it stopped at the next sync.
 
   Pictures are not kept: without a connection only the pictures that you saw before may show.
 

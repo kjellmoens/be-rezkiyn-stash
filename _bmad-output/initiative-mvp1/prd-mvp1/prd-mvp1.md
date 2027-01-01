@@ -1,6 +1,6 @@
 ---
-title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.1.3"
-product_version: "1.1.1.3"
+title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.2"
+product_version: "1.1.2"
 template: prd
 label: "Initiative PRD"
 version: 1.0.0
@@ -27,6 +27,7 @@ The longer description of the product is `README.md`, and `android/README.md` fo
 - [Version 1.1.1.1](#version-1111)
 - [Version 1.1.1.2](#version-1112)
 - [Version 1.1.1.3](#version-1113)
+- [Version 1.1.2](#version-112)
 - [Problem and users](#problem-and-users)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Invariants](#invariants)
@@ -209,6 +210,36 @@ The source is the git tag `v1.1.1.3`.
 It tells that Stash imports the Pocket export, has the same lists, and answers tools that were made for the Pocket API.
 
 The short description on GitHub names Pocket too.
+
+## Version 1.1.2
+
+Version 1.1.2 builds on version 1.1.1.3.
+
+It is a small feature, so the number goes up by 0.0.1.
+
+The source is the git tag `v1.1.2`.
+
+The Android app of this version is 2027.01.01.4 (build 5); the server did not change.
+
+### What changed
+
+**The Android app can download all articles.**
+
+*Settings*, *Links on the phone* has the new choice *All articles, also the archive*.
+
+The phone then keeps every link of *To read*, the favourites and the archive, with its article text.
+
+Dead links stay out, because they have no article text.
+
+A download that stops goes on where it stopped at the next sync.
+
+### Limits
+
+The app asks the server for one article at a time, so many thousands of links take long the first time.
+
+The sync runs only while the app is open.
+
+This was not tried on a phone.
 
 ## Problem and users
 

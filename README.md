@@ -302,3 +302,13 @@ The image tag is the version in `pom.xml` (`YYYY.MM.DD`, then `.2`, `.3` for mor
 The script pushes `repository.wildfire.thebaseline.be/stash:<version>`.
 
 The manifests and the install script belong in the `wildfire` repo, in the folder of the app.
+
+## Licence
+
+Stash is free software under the GNU Affero General Public License, version 3 (AGPL 3.0); the full text is in `LICENSE`.
+
+You may use, change and share Stash, also in a business.
+
+When you change Stash and let other people use your version, also over a network, you must give them the source of your version under the same licence.
+
+Copyright (C) 2026-2027 Kjell Moens.

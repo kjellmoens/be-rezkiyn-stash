@@ -1,6 +1,6 @@
 ---
-title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.2"
-product_version: "1.1.2"
+title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.2.1"
+product_version: "1.1.2.1"
 template: prd
 label: "Initiative PRD"
 version: 1.0.0
@@ -28,6 +28,7 @@ The longer description of the product is `README.md`, and `android/README.md` fo
 - [Version 1.1.1.2](#version-1112)
 - [Version 1.1.1.3](#version-1113)
 - [Version 1.1.2](#version-112)
+- [Version 1.1.2.1](#version-1121)
 - [Problem and users](#problem-and-users)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Invariants](#invariants)
@@ -240,6 +241,26 @@ The app asks the server for one article at a time, so many thousands of links ta
 The sync runs only while the app is open.
 
 This was not tried on a phone.
+
+## Version 1.1.2.1
+
+Version 1.1.2.1 builds on version 1.1.2.
+
+It changes no behaviour, so the number goes up by the smallest step, 0.0.0.1.
+
+The source is the git tag `v1.1.2.1`.
+
+### What changed
+
+**Stash has a licence: the GNU Affero General Public License, version 3.**
+
+Kjell chose it for the public repository.
+
+The text is in `LICENSE`, and the README and `pom.xml` name it.
+
+Anyone may use, change and share Stash, also in a business.
+
+Who offers a changed Stash to other people, also over a network, must give them the source under the same licence.
 
 ## Problem and users
 

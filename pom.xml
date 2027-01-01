@@ -12,6 +12,13 @@
   <name>stash</name>
   <description>A read-it-later app for one or more users: saves links, keeps a clean copy of the article text, and lets you tag, archive and search.</description>
 
+  <licenses>
+    <license>
+      <name>GNU Affero General Public License v3.0</name>
+      <url>https://www.gnu.org/licenses/agpl-3.0.txt</url>
+    </license>
+  </licenses>
+
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

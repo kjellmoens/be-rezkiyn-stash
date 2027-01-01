@@ -52,6 +52,8 @@ public final class Database implements AutoCloseable {
         try (Statement s = c.createStatement()) {
             s.execute("PRAGMA journal_mode=WAL");
             s.execute("PRAGMA foreign_keys=ON");
+            // Settings of the whole Stash, one text per name; "models" is the list of services and models under Tools.
+            s.execute("CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL)");
             // facets: the user's list for the tagger, one "tag: what belongs to it" per line; empty: no tags by itself.
             s.execute("""
                     CREATE TABLE IF NOT EXISTS users (
@@ -283,6 +285,20 @@ public final class Database implements AutoCloseable {
         public boolean isSet() {
             return !url.isEmpty() && !model.isEmpty();
         }
+    }
+
+    /** A setting of the whole Stash; null when it was never set. */
+    public synchronized String setting(String name) throws SQLException {
+        try (PreparedStatement p = c.prepareStatement("SELECT value FROM settings WHERE name=?")) {
+            p.setString(1, name);
+            try (ResultSet r = p.executeQuery()) {
+                return r.next() ? r.getString(1) : null;
+            }
+        }
+    }
+
+    public synchronized void setSetting(String name, String value) throws SQLException {
+        exec("INSERT INTO settings (name, value) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET value=excluded.value", name, value);
     }
 
     public synchronized ModelSettings modelOf(long userId) throws SQLException {

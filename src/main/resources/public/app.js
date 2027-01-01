@@ -325,7 +325,8 @@ function showAccount(a) {
 }
 
 async function loadAccount() {
-  for (const id of ['facets-result', 'model-result', 'password-result', 'users-result']) $(id).textContent = '';
+  for (const id of ['facets-result', 'model-result', 'password-result', 'users-result', 'models-result']) $(id).textContent = '';
+  await loadModels();
   showAccount(await api('account'));
   $('users-box').hidden = !account.admin;
   if (account.admin) await loadUsers();
@@ -374,11 +375,42 @@ $('facets-save').addEventListener('click', async () => {
   } catch (e) { $('facets-result').textContent = e.message; }
 });
 
+// The services and their models come from the server (GET api/models), where the list is kept in the database.
+let services = [];
+
+function showModels(list) {
+  services = list.services || [];
+  $('model-preset').replaceChildren(el('option', { value: '' }, 'Choose a service…'),
+    ...services.map((s, i) => el('option', { value: String(i) }, s.name)));
+  $('models-json').value = JSON.stringify(list, null, 2);
+  // The service that is saved shows as chosen, with its models in the list.
+  const at = services.findIndex(s => s.url && s.url === $('model-url').value);
+  $('model-preset').value = at < 0 ? '' : String(at);
+  $('model-names').replaceChildren(...(at < 0 ? [] : services[at].models).map(m => el('option', { value: m })));
+}
+
+async function loadModels() {
+  try { showModels(await api('models')); } catch (e) { /* the fields still work by hand */ }
+}
+
 $('model-preset').addEventListener('change', () => {
-  const [provider, url] = $('model-preset').value.split('|');
-  if (!provider) return;
-  $('model-preset').dataset.provider = provider;
-  $('model-url').value = url;
+  if ($('model-preset').value === '') return;
+  const s = services[Number($('model-preset').value)];
+  $('model-preset').dataset.provider = s.provider;
+  $('model-url').value = s.url;
+  $('model-names').replaceChildren(...s.models.map(m => el('option', { value: m })));
+  if (!s.models.includes($('model-name').value)) $('model-name').value = s.models[0] || '';
+});
+
+$('models-save').addEventListener('click', async () => {
+  try {
+    showModels(await api('models', { method: 'PUT', json: JSON.parse($('models-json').value) }));
+    $('models-result').textContent = 'Saved.';
+  } catch (e) { $('models-result').textContent = e.message; }
+});
+$('models-reset').addEventListener('click', async () => {
+  try { showModels(await api('models', { method: 'DELETE' })); $('models-result').textContent = 'The first list is back.'; }
+  catch (e) { $('models-result').textContent = e.message; }
 });
 
 async function saveModel(extra) {

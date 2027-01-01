@@ -7,7 +7,7 @@
   <groupId>be.rezkiyn</groupId>
   <artifactId>stash</artifactId>
   <!-- The image tag follows this version (build-and-push.sh reads it). Scheme: YYYY.MM.DD, then .2, .3 for more builds on one day. -->
-  <version>2027.01.01</version>
+  <version>2027.01.01.2</version>
   <packaging>jar</packaging>
   <name>stash</name>
   <description>A read-it-later app for one or more users: saves links, keeps a clean copy of the article text, and lets you tag, archive and search.</description>

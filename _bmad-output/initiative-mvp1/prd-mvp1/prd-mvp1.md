@@ -1,6 +1,6 @@
 ---
-title: "Stash MVP1 (version 1.0) and version 1.1"
-product_version: "1.1"
+title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.1"
+product_version: "1.1.1"
 template: prd
 label: "Initiative PRD"
 version: 1.0.0
@@ -23,6 +23,7 @@ The longer description of the product is `README.md`, and `android/README.md` fo
 
 - [What MVP1 is](#what-mvp1-is)
 - [Version 1.1](#version-11)
+- [Version 1.1.1](#version-111)
 - [Problem and users](#problem-and-users)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Invariants](#invariants)
@@ -114,6 +115,40 @@ The new parts of the Android app were built and the unit tests pass; nobody has 
 
 Pictures still need a connection.
 
+## Version 1.1.1
+
+Version 1.1.1 builds on version 1.1.
+
+It is a small feature, so the number goes up by 0.0.1.
+
+The source is the git tag `v1.1.1`.
+
+It is not deployed yet; the server image for it will be `stash:2027.01.01.2`.
+
+### What changed
+
+**Tools offers a list of services and models to choose from.**
+
+A user who fills in a language model of their own chooses a service, and then a model of that service.
+
+The address of the service is filled in by itself, and another model name can still be typed.
+
+**The list is kept in the database.**
+
+It is in the new table `settings`, under the name `models`.
+
+The file `src/main/resources/models.json` fills the list the first time.
+
+**An administrator changes the list under Tools.**
+
+The list is shown as JSON; *Back to the first list* puts the list of `models.json` back.
+
+The calls are `GET`, `PUT` and `DELETE /api/models`.
+
+### Limits
+
+The names of the models of OpenAI, Google, Mistral and OpenRouter in the first list were not checked against those services.
+
 ## Problem and users
 
 Kjell saves many links to read later, and wants them on his own server.
@@ -143,6 +178,7 @@ Not in scope: an app for iPhone, sharing links with other people, and a public s
 | 1 | Server: save, read, tag, search | done in 1.0 |
 | 2 | Browser addon | done in 1.0 |
 | 3 | Android app with offline reading | done in 1.0 |
+| 5 | List of language models in the database | done in 1.1.1, not deployed |
 | 4 | Android settings, offline mode and favourites in the lists | done in 1.1, not tried on a phone |
 
 ## Deferred decisions and risks

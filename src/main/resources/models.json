@@ -1,0 +1,65 @@
+{
+  "services": [
+    {
+      "name": "Anthropic (Claude)",
+      "provider": "anthropic",
+      "url": "https://api.anthropic.com/v1",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6",
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "provider": "openai",
+      "url": "https://api.openai.com/v1",
+      "models": [
+        "gpt-5-mini",
+        "gpt-5-nano",
+        "gpt-5"
+      ]
+    },
+    {
+      "name": "Google Gemini",
+      "provider": "openai",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "models": [
+        "gemini-flash-latest",
+        "gemini-flash-lite-latest",
+        "gemini-pro-latest"
+      ]
+    },
+    {
+      "name": "Mistral",
+      "provider": "openai",
+      "url": "https://api.mistral.ai/v1",
+      "models": [
+        "mistral-small-latest",
+        "mistral-medium-latest",
+        "mistral-large-latest"
+      ]
+    },
+    {
+      "name": "OpenRouter",
+      "provider": "openai",
+      "url": "https://openrouter.ai/api/v1",
+      "models": [
+        "openrouter/auto"
+      ]
+    },
+    {
+      "name": "Ollama on your own server",
+      "provider": "openai",
+      "url": "http://ollama:11434/v1",
+      "models": []
+    },
+    {
+      "name": "Another service with the OpenAI API",
+      "provider": "openai",
+      "url": "",
+      "models": []
+    }
+  ]
+}

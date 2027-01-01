@@ -112,6 +112,8 @@ All calls are under `/api` and use JSON.
 | `POST /api/login` with `{"user": "...", "password": "..."}` | Logs in and sets the session cookie.<br>With one user, `user` can be left out. |
 | `POST /api/signup` with `{"user": "...", "password": "..."}` | Makes an account, when `ALLOW_SIGNUP` is on. |
 | `GET /api/account` | Gives your name, your API token, your tag list and your model (never the key of the model). |
+| `GET /api/models` | The services and models that *Tools* offers for a model of your own.<br>The list is in the database; `src/main/resources/models.json` fills it the first time. |
+| `PUT /api/models` with `services`, `DELETE /api/models` | Administrators only: changes the list, or puts the first list back.<br>A service has `name`, `provider` (`openai` or `anthropic`), `url` and `models`. |
 | `PATCH /api/account` with `password` and `oldPassword`, `facets`, or `model` | Changes your password, your tag list (`facets`), or your own model (`model`: `provider`, `url`, `model`, `key`). |
 | `POST /api/account/token` | Gives you a new API token; the old one stops working. |
 | `POST /api/account/model/test` | Asks your model one sample question and says if it works. |

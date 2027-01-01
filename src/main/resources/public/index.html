@@ -87,17 +87,10 @@
     <details id="model-box">
       <summary>Use a language model of your own</summary>
       <p>Fill in your own API key. Stash then sends the text of your links to that service, and the service bills you.</p>
-      <p><select id="model-preset">
-        <option value="">Choose a service…</option>
-        <option value="openai|https://api.openai.com/v1">OpenAI</option>
-        <option value="anthropic|https://api.anthropic.com/v1">Anthropic (Claude)</option>
-        <option value="openai|https://openrouter.ai/api/v1">OpenRouter</option>
-        <option value="openai|https://api.mistral.ai/v1">Mistral</option>
-        <option value="openai|https://generativelanguage.googleapis.com/v1beta/openai">Google Gemini</option>
-        <option value="openai|">Another service with the OpenAI API</option>
-      </select></p>
+      <p><select id="model-preset"><option value="">Choose a service…</option></select></p>
       <p><input id="model-url" type="url" placeholder="Address of the API, for example https://api.openai.com/v1"></p>
-      <p><input id="model-name" type="text" placeholder="Name of the model" autocomplete="off"></p>
+      <p><input id="model-name" type="text" list="model-names" placeholder="Name of the model: choose one or type another" autocomplete="off">
+        <datalist id="model-names"></datalist></p>
       <p><input id="model-key" type="password" placeholder="API key" autocomplete="off"></p>
       <p class="row"><button id="model-save">Save</button> <button id="model-test" class="quiet">Test</button>
         <button id="model-clear" class="quiet">Remove</button></p>
@@ -124,6 +117,11 @@
         <button type="submit">Add</button>
       </form>
       <p id="users-result" class="meta"></p>
+      <h3>List of models</h3>
+      <p>The services and models that every user can choose above, as JSON. The list is kept in the database.</p>
+      <p><textarea id="models-json" rows="12" spellcheck="false"></textarea></p>
+      <p class="row"><button id="models-save">Save the list</button> <button id="models-reset" class="quiet">Back to the first list</button>
+        <span id="models-result" class="meta"></span></p>
     </div>
     <p class="row"><button id="logout" class="quiet">Log out</button><span class="spacer"></span><button id="tools-close">Close</button></p>
   </dialog>

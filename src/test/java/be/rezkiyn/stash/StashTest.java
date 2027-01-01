@@ -137,6 +137,16 @@ class StashTest {
     }
 
     @Test
+    void keepsASettingOfTheWholeStash(@TempDir Path dir) throws Exception {
+        try (Database db = new Database(dir.resolve("t.db").toString())) {
+            assertEquals(null, db.setting("models"), "never set");
+            db.setSetting("models", "one");
+            db.setSetting("models", "two");
+            assertEquals("two", db.setting("models"), "the newest value stays");
+        }
+    }
+
+    @Test
     void keepsTheLinksOfEveryUserApart(@TempDir Path dir) throws Exception {
         try (Database db = new Database(dir.resolve("t.db").toString())) {
             assertEquals(0, db.users().size());

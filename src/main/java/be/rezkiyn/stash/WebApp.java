@@ -124,6 +124,18 @@ public final class WebApp {
         });
 
         app.get("/api/account", ctx -> ctx.json(account(db.user(me(ctx).id()))));
+        // The services and models that Tools offers. The list is in the database; models.json fills it the first time.
+        app.get("/api/models", ctx -> ctx.contentType("application/json").result(models()));
+        app.put("/api/models", ctx -> {
+            if (!me(ctx).admin()) throw new ForbiddenResponse("Only an administrator changes the list of models");
+            db.setSetting("models", JSON.writeValueAsString(checkedModels(body(ctx))));
+            ctx.contentType("application/json").result(models());
+        });
+        app.delete("/api/models", ctx -> {
+            if (!me(ctx).admin()) throw new ForbiddenResponse("Only an administrator changes the list of models");
+            db.setSetting("models", defaultModels());
+            ctx.contentType("application/json").result(models());
+        });
         app.patch("/api/account", this::changeAccount);
         app.post("/api/account/token", ctx -> {
             db.newToken(me(ctx).id());
@@ -210,6 +222,45 @@ public final class WebApp {
         boolean https = "https".equalsIgnoreCase(ctx.header("X-Forwarded-Proto")) || "https".equals(ctx.scheme());
         ctx.header("Set-Cookie", COOKIE + "=" + token + "; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax"
                 + (https ? "; Secure" : ""));
+    }
+
+    private static final com.fasterxml.jackson.databind.ObjectMapper JSON = new com.fasterxml.jackson.databind.ObjectMapper();
+
+    private static String defaultModels() throws java.io.IOException {
+        try (java.io.InputStream in = WebApp.class.getResourceAsStream("/models.json")) {
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
+    private String models() throws Exception {
+        String saved = db.setting("models");
+        if (saved == null) {
+            saved = defaultModels();
+            db.setSetting("models", saved);
+        }
+        return saved;
+    }
+
+    /** Keeps of a list of services only what Stash knows: name, provider, url and the names of the models. */
+    private static Map<String, Object> checkedModels(Map<String, Object> body) {
+        if (!(body.get("services") instanceof List<?> list) || list.isEmpty()) throw new BadRequestResponse("Give a list \"services\"");
+        List<Map<String, Object>> services = new ArrayList<>();
+        for (Object o : list) {
+            if (!(o instanceof Map<?, ?> m)) throw new BadRequestResponse("Every service is an object");
+            String name = m.get("name") instanceof String s ? s.trim() : "";
+            String url = m.get("url") instanceof String s ? s.trim() : "";
+            if (name.isEmpty()) throw new BadRequestResponse("Every service needs a name");
+            if (!url.isEmpty() && !url.matches("(?i)https?://\\S+")) throw new BadRequestResponse("The address of " + name + " must start with http:// or https://");
+            List<String> models = new ArrayList<>();
+            if (m.get("models") instanceof List<?> ms) for (Object x : ms) if (x instanceof String s && !s.isBlank()) models.add(s.trim());
+            Map<String, Object> service = new LinkedHashMap<>();
+            service.put("name", name);
+            service.put("provider", "anthropic".equals(m.get("provider")) ? "anthropic" : "openai");
+            service.put("url", url);
+            service.put("models", models);
+            services.add(service);
+        }
+        return Map.of("services", services);
     }
 
     private Map<String, Object> account(Database.User user) {

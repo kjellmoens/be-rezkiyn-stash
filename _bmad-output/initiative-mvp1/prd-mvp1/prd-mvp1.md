@@ -1,6 +1,6 @@
 ---
-title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.2.2"
-product_version: "1.1.2.2"
+title: "Stash MVP1 (version 1.0) and versions 1.1 to 1.1.3"
+product_version: "1.1.3"
 template: prd
 label: "Initiative PRD"
 version: 1.0.0
@@ -30,6 +30,7 @@ The longer description of the product is `README.md`, and `android/README.md` fo
 - [Version 1.1.2](#version-112)
 - [Version 1.1.2.1](#version-1121)
 - [Version 1.1.2.2](#version-1122)
+- [Version 1.1.3](#version-113)
 - [Problem and users](#problem-and-users)
 - [Scope and non-goals](#scope-and-non-goals)
 - [Invariants](#invariants)
@@ -284,6 +285,34 @@ The file is for reading: Stash still makes the tables itself at the first start.
 A test fails when the file and the code differ, so the file stays true.
 
 The README points to the file.
+
+## Version 1.1.3
+
+Version 1.1.3 builds on version 1.1.2.2.
+
+It adds a small feature, so the number goes up by 0.0.1.
+
+The source is the git tag `v1.1.3`.
+
+The Android app is version `2027.01.02` (`versionCode` 6).
+
+### What changed
+
+**The Android app has a button to add a link.**
+
+Before, the app could only save a link that another app shared with it.
+
+The list now has a round button with a plus sign, at the bottom right.
+
+A tap opens a box that asks for the address of the page.
+
+The user types or pastes the address, and *Save* sends it to Stash.
+
+The address may miss `https://`: the server adds it, as it does for the web page.
+
+Without a connection the link waits on the phone and goes to the server at the next sync, like a shared link.
+
+The search of the app did not change: it is behind the magnifying glass at the top of the list.
 
 ## Problem and users
 

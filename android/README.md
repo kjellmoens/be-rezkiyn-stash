@@ -84,13 +84,17 @@ When the server has no password, leave the password empty.
 
   A tap on a link in the article opens the browser.
 
+- **Add a link**: the round button with the plus sign, at the bottom right of the list, asks for the address of a page and saves it.
+
+  You can type the address or paste it; `https://` may be left out.
+
 - **Share**: choose *Stash* in the share menu of a browser or another app, and the link is saved.
 
 - **Offline**: the phone keeps the newest links of *To read* and your favourites, with their article text.
 
   Without a connection the lists show those links, and the reader shows their text.
 
-  A change that you make without a connection (archive, favourite, tags, delete, a shared link) waits on the phone and goes to the server at the next sync.
+  A change that you make without a connection (archive, favourite, tags, delete, a shared or added link) waits on the phone and goes to the server at the next sync.
 
   The sync runs when you open the app or pull the list down; it does not run while the app is closed.
 

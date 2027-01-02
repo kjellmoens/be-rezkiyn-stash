@@ -34,6 +34,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
@@ -46,6 +47,7 @@ import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -183,6 +185,7 @@ private fun ListScreen(model: AppModel, snackbar: SnackbarHostState) {
     val scope = rememberCoroutineScope()
     var searching by rememberSaveable { mutableStateOf(model.query.isNotBlank()) }
     var menu by remember { mutableStateOf(false) }
+    var adding by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
 
     // A new list starts at its top.
@@ -201,6 +204,10 @@ private fun ListScreen(model: AppModel, snackbar: SnackbarHostState) {
     ) {
         Scaffold(
             snackbarHost = { SnackbarHost(snackbar) },
+            floatingActionButton = {
+                FloatingActionButton(onClick = { adding = true }, containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary) { Icon(Icons.Filled.Add, "Add a link") }
+            },
             topBar = {
                 Column {
                     TopAppBar(
@@ -261,7 +268,7 @@ private fun ListScreen(model: AppModel, snackbar: SnackbarHostState) {
                         }
                     }
                 } else {
-                    LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
+                    LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 88.dp)) {
                         itemsIndexed(model.items, key = { _, it -> it.id }) { index, item ->
                             if (index >= model.items.size - 5) LaunchedEffect(model.items.size) { model.loadMore() }
                             ItemRow(item, model)
@@ -272,6 +279,27 @@ private fun ListScreen(model: AppModel, snackbar: SnackbarHostState) {
             }
         }
     }
+    if (adding) AddLinkDialog(onSave = { adding = false; model.save(it) }, onCancel = { adding = false })
+}
+
+/** Asks for the address of a page to save. The server checks the address and adds https:// when it is missing. */
+@Composable
+private fun AddLinkDialog(onSave: (String) -> Unit, onCancel: () -> Unit) {
+    var text by rememberSaveable { mutableStateOf("") }
+    val url = addressIn(text)
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text("Add a link") },
+        text = {
+            OutlinedTextField(
+                text, { text = it }, label = { Text("Address of the page") }, placeholder = { Text("https://…") }, singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { if (url != null) onSave(url) }),
+            )
+        },
+        confirmButton = { TextButton(enabled = url != null, onClick = { url?.let(onSave) }) { Text("Save") } },
+        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel") } },
+    )
 }
 
 /** How many links the phone keeps, and what it holds now. */

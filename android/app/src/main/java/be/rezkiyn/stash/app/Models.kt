@@ -103,6 +103,10 @@ private fun JSONArray?.strings(): List<String> = if (this == null) emptyList() e
 fun firstUrl(text: String?): String? =
     Regex("https?://[^\\s<>\"]+", RegexOption.IGNORE_CASE).find(text ?: "")?.value?.trimEnd('.', ',', ')', ']', '>')
 
+/** The address in what the user typed or pasted: the link in it, else the text itself when it is one word. Null: nothing to save. */
+fun addressIn(text: String): String? =
+    firstUrl(text) ?: text.trim().takeIf { it.isNotEmpty() && it.none(Char::isWhitespace) }
+
 /** The session in the Set-Cookie headers of the login answer, or null. */
 fun sessionIn(setCookie: List<String>?): String? =
     setCookie?.firstNotNullOfOrNull { Regex("(?:^|;\\s*)stash_session=([^;]+)").find(it)?.groupValues?.get(1) }

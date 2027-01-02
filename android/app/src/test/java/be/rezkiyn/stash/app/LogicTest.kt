@@ -37,6 +37,14 @@ class LogicTest {
     }
 
     @Test
+    fun findsTheAddressInWhatTheUserTyped() {
+        assertEquals("https://example.org/a", addressIn("  Look: https://example.org/a "))
+        assertEquals("example.org/a", addressIn(" example.org/a "))
+        assertNull(addressIn("two words"))
+        assertNull(addressIn("   "))
+    }
+
+    @Test
     fun readsTheSessionOfTheLogin() {
         assertEquals("abc-123", sessionIn(listOf("other=1; Path=/", "stash_session=abc-123; Path=/; Max-Age=31536000; HttpOnly")))
         assertNull(sessionIn(listOf("other=1")))

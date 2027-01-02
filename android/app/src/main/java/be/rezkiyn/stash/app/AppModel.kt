@@ -469,7 +469,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         })
     }
 
-    /** Saves a link that another app shared. */
+    /** Saves a link that another app shared, or that the user typed in after a tap on the plus button. */
     fun save(url: String) {
         if (needsLogin) {
             pendingUrl = url

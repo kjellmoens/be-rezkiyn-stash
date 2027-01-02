@@ -12,8 +12,8 @@ android {
         applicationId = "be.rezkiyn.stash.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "2027.01.01.4"
+        versionCode = 6
+        versionName = "2027.01.02"
         // The address of the server; the login screen and the settings of the app can change it.
         buildConfigField("String", "DEFAULT_SERVER", "\"https://stash.wildfire.thebaseline.be\"")
     }
